@@ -1,4 +1,6 @@
-const fs=require('fs');let s=fs.readFileSync('work/optimized.txt','utf8');let js=`(function(){
+const fs = require("fs");
+let s = fs.readFileSync("dist/optimized.txt", "utf8");
+let js = `(function(){
 const x=document.getElementById('jzslides');
 if(!x||x.dataset.ready)return;
 x.dataset.ready='1';
@@ -21,4 +23,11 @@ x.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e
 x.addEventListener('touchstart',e=>{start=e.touches[0];clearTimeout(timer)},{passive:true});
 x.addEventListener('touchcancel',schedule);
 x.addEventListener('touchend',e=>{if(!start)return;let t=e.changedTouches[0],d=t.clientX-start.clientX;if(Math.abs(d)>55&&Math.abs(d)>Math.abs(t.clientY-start.clientY)*1.5)move(i+Math.sign(d));else schedule();start=null},{passive:true});
-})();`;new Function(js);s=s.replace(/<script>[\s\S]*?<\/script>/,'<script>'+js+'</script>').replace('aria-live="polite"','aria-live="off"');if(!s.includes('3000)')||!s.includes('700ms'))throw Error();fs.writeFileSync('work/autoplay.txt',s);console.log(s.length)
+})();`;
+new Function(js);
+s = s
+  .replace(/<script>[\s\S]*?<\/script>/, "<script>" + js + "</script>")
+  .replace('aria-live="polite"', 'aria-live="off"');
+if (!s.includes("3000)") || !s.includes("700ms")) throw Error();
+fs.writeFileSync("dist/elementor.html", s);
+console.log(s.length);

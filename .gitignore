@@ -1,7 +1,11 @@
-/work/widget.*
-/work/optimized.txt
+/work/
+/dist/widget.*
+/dist/optimized.txt
+/.capture/
 .env*
 wp-config.php
 *.sql
 *.zip
 node_modules/
+.DS_Store
+Thumbs.db
