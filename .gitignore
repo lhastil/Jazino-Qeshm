@@ -1,0 +1,7 @@
+/work/widget.*
+/work/optimized.txt
+.env*
+wp-config.php
+*.sql
+*.zip
+node_modules/
