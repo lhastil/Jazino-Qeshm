@@ -1,0 +1,4 @@
+# Generated preview and Elementor widget
+dist/*.html linguist-generated=true
+# Exported WordPress articles and recipe index
+content/recipes/*.html linguist-generated=true

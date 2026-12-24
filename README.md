@@ -1,5 +1,12 @@
 # Jazino Qeshm
 
+![WordPress](https://img.shields.io/badge/WordPress-21759B?style=flat-square&logo=wordpress&logoColor=white)
+![WooCommerce](https://img.shields.io/badge/WooCommerce-7952B3?style=flat-square&logo=woocommerce&logoColor=white)
+![PHP](https://img.shields.io/badge/PHP-565D92?style=flat-square&logo=php&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-323330?style=flat-square&logo=javascript&logoColor=white)
+![HTML5](https://img.shields.io/badge/HTML5-C74422?style=flat-square&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1766A5?style=flat-square&logo=css&logoColor=white)
+
 **A Persian seafood storefront built around two questions. What can I cook with this fish? How much should I order?**
 
 [Visit the storefront](https://jazinoqeshm.com/) · [Explore 21 recipes](https://jazinoqeshm.com/recipes/) · [Technical notes](docs/architecture.md) · [Run locally](docs/development.md)
