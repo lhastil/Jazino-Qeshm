@@ -1,65 +1,30 @@
 const fs = require("node:fs");
 const path = require("node:path");
-const { pathToFileURL } = require("node:url");
 const { execFileSync } = require("node:child_process");
-const chrome =
-  process.env.CHROME_BIN ||
-  "C:/Program Files/Google/Chrome/Application/chrome.exe";
-const tmp = path.resolve(".capture");
-fs.mkdirSync(tmp, { recursive: true });
-const widget = fs.readFileSync("dist/widget.txt", "utf8").split("<script>")[0];
-for (let i = 1; i <= 3; i++) {
-  const page =
-    '<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#f7f5ef}#jzslides .jz-slide:not(.s' +
-    i +
-    "){display:none} </style>" +
-    widget.replaceAll(" hidden", "");
-  fs.writeFileSync(path.join(tmp, i + ".html"), page);
+
+const chrome = process.env.CHROME_BIN || "C:/Program Files/Google/Chrome/Application/chrome.exe";
+const pages = [
+  ["home", "/", 1440, 900],
+  ["shop", "/shop/", 1440, 900],
+  ["recipes", "/recipes/", 1440, 900],
+  ["tuna", "/recipes/ghalieh-ton/", 512, 960],
+  ["product", "/product/خرید-ماهی-تن-تازه-جنوب-قیمت-و-پخت-ماهی-ت/", 512, 960],
+  ["mobile", "/", 512, 960],
+];
+
+const root = path.resolve(".capture");
+fs.mkdirSync(root, { recursive: true });
+const profile = fs.mkdtempSync(path.join(root, "guest-"));
+for (const [name, route, width, height] of pages) {
+  if (process.argv.length > 2 && !process.argv.slice(2).includes(name)) continue;
+  const file = path.join(root, name + ".png");
+  execFileSync(chrome, [
+    "--headless", "--no-first-run", "--disable-background-networking",
+    "--disable-extensions", "--hide-scrollbars", "--force-device-scale-factor=1",
+    "--user-data-dir=" + profile, "--window-size=" + width + "," + height,
+    "--timeout=18000", "--screenshot=" + file,
+    new URL(route, "https://jazinoqeshm.com").href,
+  ], { windowsHide: true, timeout: 75000, stdio: "pipe" });
+  const image = fs.readFileSync(file);
+  console.log(name, image.readUInt32BE(16), image.readUInt32BE(20), image.length);
 }
-const css = `*{box-sizing:border-box}body{margin:0;background:#f7f5ef;color:#103646;font-family:Arial,sans-serif}
-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:32px}
-b{font-size:30px;letter-spacing:-1px}small{font-size:15px;letter-spacing:2px;font-weight:bold;color:#37666d}
-main{display:flex;gap:32px}iframe{display:block;border:0}span{color:#00867e}`;
-function shot(name, w, h, body) {
-  const file = path.join(tmp, name + ".html");
-  fs.writeFileSync(
-    file,
-    '<!doctype html><meta charset="utf-8"><style>' + css + "</style>" + body,
-  );
-  execFileSync(
-    chrome,
-    [
-      "--headless",
-      "--disable-background-networking",
-      "--no-first-run",
-      "--disable-extensions",
-      "--user-data-dir=" + path.join(tmp, "profile"),
-      "--hide-scrollbars",
-      "--force-device-scale-factor=1",
-      "--window-size=" + w + "," + h,
-      "--virtual-time-budget=2000",
-      "--screenshot=" + path.resolve("docs/screenshots/" + name + ".png"),
-      pathToFileURL(file).href,
-    ],
-    { windowsHide: true, timeout: 30000, stdio: "pipe" },
-  );
-}
-shot(
-  "desktop",
-  1440,
-  712,
-  '<div style="padding:44px 60px"><header><b>Jazino <span>Qeshm</span></b><small>STOREFRONT &nbsp; / &nbsp; DESKTOP</small></header><iframe width="1320" height="570" src="1.html"></iframe></div>',
-);
-shot(
-  "mobile",
-  1330,
-  750,
-  '<div style="padding:40px 48px"><header><b>Jazino <span>Qeshm</span></b><small>THREE SLIDES &nbsp; / &nbsp; MOBILE</small></header><main>' +
-    [1, 2, 3]
-      .map(
-        (i) =>
-          '<iframe width="390" height="592" src="' + i + '.html"></iframe>',
-      )
-      .join("") +
-    "</main></div>",
-);

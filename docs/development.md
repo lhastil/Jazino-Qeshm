@@ -23,25 +23,15 @@ php tests/woocommerce.php
 | scripts/ | Build and screenshot entry points |
 | dist/ | Generated design preview and Elementor fragment |
 | tests/ | Node checks and independent PHP callback tests |
-| docs/screenshots/ | English presentation frames with Persian component captures |
+| docs/screenshots/ | Live storefront screenshots |
 
 Open dist/preview.html locally to compare slide designs. The preview has its own review controls. The timed widget is dist/elementor.html and expects the WordPress image paths. Edit source, then rebuild both files.
 
 ## Reproduce the screenshots
 
-Run npm run build first. The screenshot script uses the intermediate widget with embedded photos. It renders static slide states in local frames, without requesting WordPress pages or using a signed-in browser profile.
+Run npm run screenshots with Chrome installed and an internet connection. Set CHROME_BIN if Chrome is outside the default Windows location. To capture a subset, run npm run screenshots -- home shop.
 
-~~~sh
-npm run screenshots
-~~~
-
-The default Chrome path is the Windows installation under Program Files. On another system, set CHROME_BIN to the Chrome or Chromium executable. For example, on Linux run the following command.
-
-~~~sh
-CHROME_BIN=/usr/bin/chromium npm run screenshots
-~~~
-
-Review the two PNG files in docs/screenshots before committing. The desktop card is 1320 px wide and the three mobile cards are 390 px wide each. The temporary Chrome profile and render files stay in the ignored .capture directory.
+The script opens public pages in an isolated profile at 1440 × 900 and 512 × 960. It saves PNGs in .capture without modifying the live site. Check each image for loading errors, clipped text and incomplete transitions before copying it into docs/screenshots. The homepage slide may vary between runs.
 
 ## Test coverage
 
